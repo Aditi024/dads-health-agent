@@ -42,7 +42,7 @@ function scheduleNotification() {
     const minutes = now.getMinutes();
 
     if (hours === 8 && minutes === 0) {
-      self.registration.showNotification("Good morning, Papa! 🌅", {
+      self.registration.showNotification("Good morning, Hitesh! 🌅", {
         body: "Time for your morning medicines and a healthy start to the day.",
         icon: "/icons/icon-192.png",
         badge: "/icons/icon-192.png",

@@ -10,11 +10,11 @@ export function getTimeOfDay(hour?: number): TimeOfDay {
 export function getGreeting(timeOfDay: TimeOfDay): string {
   switch (timeOfDay) {
     case "morning":
-      return "Good morning, Papa";
+      return "Good morning, Hitesh";
     case "afternoon":
-      return "Good afternoon, Papa";
+      return "Good afternoon, Hitesh";
     case "evening":
-      return "Good evening, Papa";
+      return "Good evening, Hitesh";
   }
 }
 

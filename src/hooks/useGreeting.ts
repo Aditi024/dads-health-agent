@@ -5,7 +5,7 @@ import { getTimeOfDay, getGreeting, getTimeEmoji } from "@/lib/timeOfDay";
 
 export function useGreeting() {
   const [timeOfDay, setTimeOfDay] = useState<TimeOfDay>("morning");
-  const [greeting, setGreeting] = useState("Good morning, Papa");
+  const [greeting, setGreeting] = useState("Good morning, Hitesh");
   const [emoji, setEmoji] = useState("🌅");
 
   useEffect(() => {
