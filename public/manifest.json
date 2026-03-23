@@ -1,6 +1,6 @@
 {
-  "name": "Dad's Health Agent",
-  "short_name": "Dad's Health",
+  "name": "Hitesh's Health Agent",
+  "short_name": "Hitesh's Health",
   "description": "Your daily health companion for diabetes remission support and wellness.",
   "start_url": "/",
   "display": "standalone",

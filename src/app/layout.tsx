@@ -8,13 +8,13 @@ import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 
 export const metadata: Metadata = {
-  title: "Dad's Health Agent",
+  title: "Hitesh's Health Agent",
   description: "Your daily health companion for diabetes remission support, heart health, and wellness.",
   manifest: "/manifest.json",
   appleWebApp: {
     capable: true,
     statusBarStyle: "default",
-    title: "Dad's Health",
+    title: "Hitesh's Health",
   },
 };
 

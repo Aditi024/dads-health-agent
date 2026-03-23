@@ -111,7 +111,7 @@ export default function OnboardingPage() {
         <div className="text-center px-2">
           <FontAwesomeIcon icon={faHeart} className="w-14 h-14 text-primary mb-6" />
           <h1 className="text-3xl font-extrabold text-primary mb-3">
-            Dad&apos;s Health Agent
+            Hitesh&apos;s Health Agent
           </h1>
           <p className="text-lg font-semibold text-text-secondary leading-relaxed mb-2">
             Your daily health companion for
