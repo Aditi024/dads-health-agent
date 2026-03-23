@@ -1,0 +1,28 @@
+import { HealthNugget } from "@/types";
+
+export const healthNuggets: HealthNugget[] = [
+  { id: 1, text: "A 15-minute walk after meals helps control blood sugar levels naturally." },
+  { id: 2, text: "Soaking almonds overnight makes them easier to digest and more nutritious." },
+  { id: 3, text: "Curd (dahi) has probiotics that help digestion and support heart health." },
+  { id: 4, text: "Drinking warm water in the morning helps kick-start your metabolism." },
+  { id: 5, text: "Methi (fenugreek) seeds soaked overnight can help manage blood sugar." },
+  { id: 6, text: "Replacing white rice with brown rice or daliya reduces blood sugar spikes." },
+  { id: 7, text: "Walking 30 minutes a day can reduce heart disease risk by up to 35%." },
+  { id: 8, text: "Eating protein with every meal helps you feel full and keeps sugar stable." },
+  { id: 9, text: "Spinach (palak) is rich in iron and helps maintain healthy blood pressure." },
+  { id: 10, text: "Good sleep is as important as diet for managing blood sugar." },
+  { id: 11, text: "Karela (bitter gourd) contains compounds that work like natural insulin." },
+  { id: 12, text: "Sitting for too long raises blood sugar. Stand up every 30 minutes." },
+  { id: 13, text: "Oats are rich in fiber that slows down sugar absorption in the blood." },
+  { id: 14, text: "Deep breathing for 5 minutes can lower blood pressure and reduce stress." },
+  { id: 15, text: "Paneer is an excellent protein source that helps build and maintain muscle." },
+  { id: 16, text: "Eating dinner 2-3 hours before bed improves digestion and sleep quality." },
+  { id: 17, text: "Walnuts and flaxseeds are rich in omega-3, great for heart health." },
+  { id: 18, text: "Sprouts are power-packed with protein, fiber, and vitamins." },
+  { id: 19, text: "Lauki (bottle gourd) is low in calories and great for the heart." },
+  { id: 20, text: "Strength exercises help maintain bone density as you age." },
+  { id: 21, text: "Turmeric in your food has anti-inflammatory properties that protect the heart." },
+  { id: 22, text: "Chewing food slowly helps better digestion and prevents overeating." },
+  { id: 23, text: "Sunlight in the morning provides Vitamin D, essential for strong bones." },
+  { id: 24, text: "Jeera (cumin) water can help improve digestion and reduce bloating." },
+];
