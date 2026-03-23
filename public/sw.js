@@ -1,4 +1,4 @@
-const CACHE_NAME = "dha-v1";
+const CACHE_NAME = "dha-v2";
 const ASSETS_TO_CACHE = ["/", "/medications", "/recipes"];
 
 self.addEventListener("install", (event) => {
