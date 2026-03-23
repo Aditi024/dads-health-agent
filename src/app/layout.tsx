@@ -1,7 +1,11 @@
 import type { Metadata, Viewport } from "next";
+import "@/lib/fontawesome";
 import "./globals.css";
 import BottomNav from "@/components/BottomNav";
 import ServiceWorkerRegistration from "@/components/ServiceWorkerRegistration";
+import OnboardingGuard from "@/components/OnboardingGuard";
+import { Analytics } from "@vercel/analytics/next";
+import { SpeedInsights } from "@vercel/speed-insights/next";
 
 export const metadata: Metadata = {
   title: "Dad's Health Agent",
@@ -35,10 +39,14 @@ export default function RootLayout({
       </head>
       <body className="antialiased max-w-lg mx-auto">
         <ServiceWorkerRegistration />
-        <main className="px-4 pt-4 pb-24 min-h-screen">
-          {children}
-        </main>
-        <BottomNav />
+        <OnboardingGuard>
+          <main className="px-4 pt-4 pb-24 min-h-screen">
+            {children}
+          </main>
+          <BottomNav />
+        </OnboardingGuard>
+        <Analytics />
+        <SpeedInsights />
       </body>
     </html>
   );

@@ -5,21 +5,26 @@ import { calculateBMI } from "@/lib/bmi";
 
 const PROFILE_KEY = "dha-profile";
 
+const defaultProfile: UserProfile = {
+  weightKg: null,
+  heightCm: null,
+  age: null,
+  onboarded: false,
+};
+
 export function useProfile() {
-  const [profile, setProfile] = useState<UserProfile>({
-    weightKg: null,
-    heightCm: null,
-  });
+  const [profile, setProfile] = useState<UserProfile>(defaultProfile);
   const [bmi, setBmi] = useState<BMIResult | null>(null);
   const [loaded, setLoaded] = useState(false);
 
   useEffect(() => {
     const stored = localStorage.getItem(PROFILE_KEY);
     if (stored) {
-      const parsed: UserProfile = JSON.parse(stored);
-      setProfile(parsed);
-      if (parsed.weightKg && parsed.heightCm) {
-        setBmi(calculateBMI(parsed.weightKg, parsed.heightCm));
+      const parsed = JSON.parse(stored);
+      const merged: UserProfile = { ...defaultProfile, ...parsed };
+      setProfile(merged);
+      if (merged.weightKg && merged.heightCm) {
+        setBmi(calculateBMI(merged.weightKg, merged.heightCm));
       }
     }
     setLoaded(true);

@@ -1,4 +1,6 @@
 import { BMIResult } from "@/types";
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import { faChartColumn } from "@fortawesome/free-solid-svg-icons";
 
 interface BMICardProps {
   bmi: BMIResult;
@@ -7,7 +9,10 @@ interface BMICardProps {
 export default function BMICard({ bmi }: BMICardProps) {
   return (
     <div className="bg-card rounded-2xl p-5 border border-border shadow-sm">
-      <h3 className="font-extrabold text-base mb-3">📊 Your BMI</h3>
+      <h3 className="font-extrabold text-base mb-3 flex items-center gap-2">
+        <FontAwesomeIcon icon={faChartColumn} className="w-5 h-5 text-primary" />
+        Your BMI
+      </h3>
       <div className="flex items-center gap-4">
         <div
           className="w-20 h-20 rounded-full flex items-center justify-center"

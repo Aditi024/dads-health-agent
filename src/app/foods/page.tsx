@@ -3,6 +3,8 @@ import { useState } from "react";
 import { foods } from "@/data/foods";
 import PageHeader from "@/components/PageHeader";
 import FoodCard from "@/components/FoodCard";
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import { faLeaf, faCircleCheck, faTriangleExclamation } from "@fortawesome/free-solid-svg-icons";
 
 export default function FoodsPage() {
   const [tab, setTab] = useState<"recommended" | "limit">("recommended");
@@ -15,30 +17,32 @@ export default function FoodsPage() {
     <div>
       <PageHeader
         title="Food Guide"
-        emoji="🥗"
+        faIcon={faLeaf}
         subtitle="Know what helps your body and what to reduce"
       />
 
       <div className="flex gap-2 mb-5">
         <button
           onClick={() => setTab("recommended")}
-          className={`flex-1 p-3 rounded-xl font-bold text-sm transition-colors ${
+          className={`flex-1 p-3 rounded-xl font-bold text-sm transition-colors flex items-center justify-center gap-2 ${
             tab === "recommended"
               ? "bg-primary text-white"
               : "bg-card border-2 border-border text-text"
           }`}
         >
-          ✅ Recommended
+          <FontAwesomeIcon icon={faCircleCheck} className="w-4 h-4" />
+          Recommended
         </button>
         <button
           onClick={() => setTab("limit")}
-          className={`flex-1 p-3 rounded-xl font-bold text-sm transition-colors ${
+          className={`flex-1 p-3 rounded-xl font-bold text-sm transition-colors flex items-center justify-center gap-2 ${
             tab === "limit"
               ? "bg-orange-500 text-white"
               : "bg-card border-2 border-border text-text"
           }`}
         >
-          ⚠️ Foods to Limit
+          <FontAwesomeIcon icon={faTriangleExclamation} className="w-4 h-4" />
+          Foods to Limit
         </button>
       </div>
 

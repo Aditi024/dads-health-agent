@@ -2,6 +2,7 @@
 import { useState, useEffect, useCallback } from "react";
 import { Medication, MedicationTaken } from "@/types";
 import { defaultMedications } from "@/data/medications";
+import { Events } from "@/lib/track";
 
 const MEDS_KEY = "dha-medications";
 const TAKEN_KEY = "dha-meds-taken";
@@ -41,6 +42,7 @@ export function useMedications() {
     (med: Medication) => {
       const updated = [...medications, med];
       saveMeds(updated);
+      Events.medicineAdded(med.name);
     },
     [medications, saveMeds]
   );
@@ -57,25 +59,33 @@ export function useMedications() {
 
   const deleteMedication = useCallback(
     (id: string) => {
+      const med = medications.find((m) => m.id === id);
       const updated = medications.filter((m) => m.id !== id);
       saveMeds(updated);
+      if (med) Events.medicineDeleted(med.name);
     },
     [medications, saveMeds]
   );
 
   const toggleTaken = useCallback(
     (id: string) => {
+      const med = medications.find((m) => m.id === id);
       setTaken((prev) => {
-        const updated = { ...prev, [id]: !prev[id] };
+        const newValue = !prev[id];
+        const updated = { ...prev, [id]: newValue };
         const todayKey = getTodayKey();
         localStorage.setItem(
           `${TAKEN_KEY}-${todayKey}`,
           JSON.stringify(updated)
         );
+        if (med) {
+          if (newValue) Events.medicineTaken(med.name);
+          else Events.medicineUntaken(med.name);
+        }
         return updated;
       });
     },
-    []
+    [medications]
   );
 
   const takenCount = Object.values(taken).filter(Boolean).length;

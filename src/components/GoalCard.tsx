@@ -1,15 +1,19 @@
 "use client";
 import { DailyGoals } from "@/types";
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import { faCircleCheck } from "@fortawesome/free-solid-svg-icons";
+import { faSquare } from "@fortawesome/free-regular-svg-icons";
+import { IconDefinition } from "@fortawesome/fontawesome-svg-core";
 
 interface GoalCardProps {
   goalKey: keyof DailyGoals;
   label: string;
-  emoji: string;
+  icon: IconDefinition;
   done: boolean;
   onToggle: (key: keyof DailyGoals) => void;
 }
 
-export default function GoalCard({ goalKey, label, emoji, done, onToggle }: GoalCardProps) {
+export default function GoalCard({ goalKey, label, icon, done, onToggle }: GoalCardProps) {
   return (
     <button
       onClick={() => onToggle(goalKey)}
@@ -19,11 +23,12 @@ export default function GoalCard({ goalKey, label, emoji, done, onToggle }: Goal
           : "bg-card border-border text-text hover:border-primary/30"
       }`}
     >
-      <span className="text-2xl">{emoji}</span>
+      <FontAwesomeIcon icon={icon} className="w-6 h-6 text-primary" />
       <span className="font-bold text-base flex-1 text-left">{label}</span>
-      <span className={`text-2xl transition-transform duration-300 ${done ? "scale-110" : "opacity-30"}`}>
-        {done ? "✅" : "⬜"}
-      </span>
+      <FontAwesomeIcon
+        icon={done ? faCircleCheck : faSquare}
+        className={`w-6 h-6 transition-transform duration-300 ${done ? "text-success scale-110" : "text-gray-300"}`}
+      />
     </button>
   );
 }

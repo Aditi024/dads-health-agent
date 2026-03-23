@@ -6,6 +6,8 @@ import PageHeader from "@/components/PageHeader";
 import MedicationCard from "@/components/MedicationCard";
 import MedicationForm from "@/components/MedicationForm";
 import Disclaimer from "@/components/Disclaimer";
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import { faPills, faPlus, faTriangleExclamation } from "@fortawesome/free-solid-svg-icons";
 
 export default function MedicationsPage() {
   const {
@@ -36,9 +38,9 @@ export default function MedicationsPage() {
   const nightMeds = medications.filter((m) => m.timing === "Night");
 
   const groups = [
-    { label: "🌅 Morning", meds: morningMeds },
-    { label: "☀️ Afternoon", meds: afternoonMeds },
-    { label: "🌙 Night", meds: nightMeds },
+    { label: "Morning", meds: morningMeds },
+    { label: "Afternoon", meds: afternoonMeds },
+    { label: "Night", meds: nightMeds },
   ];
 
   const handleSave = (med: Medication) => {
@@ -66,11 +68,13 @@ export default function MedicationsPage() {
     }
   };
 
+  const progressPercent = medications.length > 0 ? Math.round((takenCount / medications.length) * 100) : 0;
+
   return (
     <div>
       <PageHeader
         title="My Medicines"
-        emoji="💊"
+        faIcon={faPills}
         subtitle={`${takenCount} of ${medications.length} taken today`}
       />
 
@@ -102,7 +106,7 @@ export default function MedicationsPage() {
               />
             </svg>
             <span className="absolute inset-0 flex items-center justify-center text-sm font-extrabold text-primary">
-              {medications.length > 0 ? Math.round((takenCount / medications.length) * 100) : 0}%
+              {progressPercent}%
             </span>
           </div>
         </div>
@@ -140,14 +144,16 @@ export default function MedicationsPage() {
           setEditingMed(null);
           setShowForm(true);
         }}
-        className="w-full p-4 rounded-2xl font-extrabold text-base bg-primary text-white active:scale-[0.97] transition-transform mt-4"
+        className="w-full p-4 rounded-2xl font-extrabold text-base bg-primary text-white active:scale-[0.97] transition-transform mt-4 flex items-center justify-center gap-2"
       >
-        + Add New Medicine
+        <FontAwesomeIcon icon={faPlus} className="w-5 h-5" />
+        Add New Medicine
       </button>
 
       <div className="bg-amber-50 border border-amber-200 rounded-2xl p-4 mt-4">
-        <p className="text-sm font-semibold text-amber-800">
-          ⚠️ This is a tracking tool only. Never change or stop any medicine without your doctor&apos;s advice.
+        <p className="text-sm font-semibold text-amber-800 flex items-start gap-2">
+          <FontAwesomeIcon icon={faTriangleExclamation} className="w-4 h-4 mt-0.5 shrink-0" />
+          This is a tracking tool only. Never change or stop any medicine without your doctor&apos;s advice.
         </p>
       </div>
 

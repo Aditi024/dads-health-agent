@@ -1,6 +1,5 @@
 "use client";
 import { useGreeting } from "@/hooks/useGreeting";
-import { useStreak } from "@/hooks/useStreak";
 import { motivationalLines } from "@/data/motivations";
 
 function getDailyMotivation(): string {
@@ -13,27 +12,13 @@ function getDailyMotivation(): string {
 
 export default function GreetingBanner() {
   const { greeting, emoji } = useGreeting();
-  const { streak, isReturning } = useStreak();
   const motivation = getDailyMotivation();
 
   return (
     <div className="bg-gradient-to-br from-primary to-primary-dark rounded-2xl p-5 text-white mb-5">
-      <div className="flex items-center justify-between mb-2">
-        <h1 className="text-2xl font-extrabold">
-          {emoji} {greeting}
-        </h1>
-      </div>
-
-      {streak > 0 && (
-        <div className="bg-white/20 rounded-xl px-3 py-2 mb-3 inline-block">
-          <span className="font-bold text-sm">
-            {isReturning
-              ? "🌟 Welcome back, Papa!"
-              : `🔥 ${streak} day${streak > 1 ? "s" : ""} strong!`}
-          </span>
-        </div>
-      )}
-
+      <h1 className="text-2xl font-extrabold mb-3">
+        {emoji} {greeting}
+      </h1>
       <p className="text-base font-semibold leading-relaxed opacity-95">
         &ldquo;{motivation}&rdquo;
       </p>

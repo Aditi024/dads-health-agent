@@ -1,6 +1,7 @@
 "use client";
 import { useState, useEffect, useCallback } from "react";
 import { DailyGoals } from "@/types";
+import { Events } from "@/lib/track";
 
 const GOALS_KEY = "dha-daily-goals";
 
@@ -32,12 +33,15 @@ export function useGoals() {
   const toggleGoal = useCallback(
     (key: keyof DailyGoals) => {
       setGoals((prev) => {
-        const updated = { ...prev, [key]: !prev[key] };
+        const newValue = !prev[key];
+        const updated = { ...prev, [key]: newValue };
         const todayKey = getTodayKey();
         localStorage.setItem(
           `${GOALS_KEY}-${todayKey}`,
           JSON.stringify(updated)
         );
+        if (newValue) Events.goalCompleted(key);
+        else Events.goalUnchecked(key);
         return updated;
       });
     },

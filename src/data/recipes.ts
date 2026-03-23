@@ -7,6 +7,8 @@ export const recipes: Recipe[] = [
     emoji: "🥬",
     mealType: "Lunch",
     prepTime: "30 min",
+    calories: 120,
+    servingSize: "1 katori",
     tags: ["high-fiber", "protein-rich", "heart-healthy", "diabetic-friendly"],
     ingredients: [
       "1 cup toor dal",
@@ -28,7 +30,7 @@ export const recipes: Recipe[] = [
       "Simmer for 10 minutes. Add salt to taste.",
     ],
     whyGood:
-      "Dal gives you plant protein and fiber that slows sugar absorption. Spinach adds iron and helps maintain healthy blood pressure. Together, they make a heart-healthy, diabetic-friendly meal.",
+      "Dal gives you plant protein and fiber that slows sugar absorption. Spinach adds iron and helps maintain healthy blood pressure. Together, they make a heart-healthy, diabetic-friendly dish.",
   },
   {
     id: "moong-dal-chilla",
@@ -36,6 +38,8 @@ export const recipes: Recipe[] = [
     emoji: "🥞",
     mealType: "Breakfast",
     prepTime: "20 min",
+    calories: 100,
+    servingSize: "1 piece",
     tags: ["protein-rich", "diabetic-friendly", "low-GI"],
     ingredients: [
       "1 cup moong dal (soaked 4 hours)",
@@ -53,7 +57,7 @@ export const recipes: Recipe[] = [
       "Serve with mint chutney or curd.",
     ],
     whyGood:
-      "Moong dal is rich in protein and has a low glycemic index, which means it releases sugar slowly into the blood. A great breakfast that keeps you full without spiking sugar.",
+      "Moong dal is rich in protein and has a low glycemic index, which means it releases sugar slowly into the blood. Keeps you full without spiking sugar.",
   },
   {
     id: "oats-upma",
@@ -61,6 +65,8 @@ export const recipes: Recipe[] = [
     emoji: "🥣",
     mealType: "Breakfast",
     prepTime: "15 min",
+    calories: 220,
+    servingSize: "1 bowl",
     tags: ["high-fiber", "heart-healthy", "diabetic-friendly"],
     ingredients: [
       "1 cup rolled oats",
@@ -90,6 +96,8 @@ export const recipes: Recipe[] = [
     emoji: "🥒",
     mealType: "Lunch",
     prepTime: "15 min",
+    calories: 80,
+    servingSize: "1 katori",
     tags: ["heart-healthy", "low-calorie", "diabetic-friendly"],
     ingredients: [
       "1 cup grated lauki (bottle gourd)",
@@ -106,7 +114,7 @@ export const recipes: Recipe[] = [
       "Garnish with fresh coriander. Serve chilled.",
     ],
     whyGood:
-      "Lauki is very low in calories and good for the heart. Curd provides probiotics for digestion and calcium for bones. Together, they make a cooling, diabetes-friendly side dish.",
+      "Lauki is very low in calories and good for the heart. Curd provides probiotics for digestion and calcium for bones. A cooling, diabetes-friendly side dish.",
   },
   {
     id: "methi-thepla",
@@ -114,6 +122,8 @@ export const recipes: Recipe[] = [
     emoji: "🫓",
     mealType: "Breakfast",
     prepTime: "25 min",
+    calories: 115,
+    servingSize: "1 piece",
     tags: ["high-fiber", "diabetic-friendly", "protein-rich"],
     ingredients: [
       "1 cup whole wheat flour",
@@ -132,7 +142,7 @@ export const recipes: Recipe[] = [
       "Serve with curd or pickle.",
     ],
     whyGood:
-      "Methi (fenugreek) is known to help manage blood sugar levels. Whole wheat provides fiber. This traditional Gujarati flatbread is tasty and supports diabetes remission.",
+      "Methi (fenugreek) is known to help manage blood sugar levels. Whole wheat provides fiber. This traditional flatbread is tasty and supports diabetes remission.",
   },
   {
     id: "paneer-bhurji",
@@ -140,6 +150,8 @@ export const recipes: Recipe[] = [
     emoji: "🧀",
     mealType: "Dinner",
     prepTime: "20 min",
+    calories: 200,
+    servingSize: "1 katori",
     tags: ["protein-rich", "low-GI", "heart-healthy"],
     ingredients: [
       "200g paneer, crumbled",
@@ -161,7 +173,7 @@ export const recipes: Recipe[] = [
       "Garnish with coriander. Serve with roti.",
     ],
     whyGood:
-      "Paneer is an excellent source of protein and calcium. Protein helps maintain muscle mass, which is especially important after 60. Low in carbs, it won't spike blood sugar.",
+      "Paneer is an excellent source of protein and calcium. Protein helps maintain muscle mass, especially important after 60. Low in carbs, it won't spike blood sugar.",
   },
   {
     id: "daliya-khichdi",
@@ -169,6 +181,8 @@ export const recipes: Recipe[] = [
     emoji: "🍲",
     mealType: "Lunch",
     prepTime: "25 min",
+    calories: 170,
+    servingSize: "1 katori",
     tags: ["high-fiber", "heart-healthy", "diabetic-friendly", "low-GI"],
     ingredients: [
       "1 cup broken wheat (daliya)",
@@ -188,7 +202,7 @@ export const recipes: Recipe[] = [
       "Let it cool slightly. Serve warm with curd.",
     ],
     whyGood:
-      "Daliya (broken wheat) has a much lower glycemic index than white rice, meaning slower sugar release. Moong dal adds protein. A complete, balanced, diabetes-friendly meal.",
+      "Daliya (broken wheat) has a much lower glycemic index than white rice. Moong dal adds protein. A complete, balanced, diabetes-friendly dish.",
   },
   {
     id: "karela-sabzi",
@@ -196,6 +210,8 @@ export const recipes: Recipe[] = [
     emoji: "🥒",
     mealType: "Dinner",
     prepTime: "30 min",
+    calories: 50,
+    servingSize: "1 katori",
     tags: ["diabetic-friendly", "low-calorie", "heart-healthy"],
     ingredients: [
       "2 karela (bitter gourd), sliced thin",
@@ -215,7 +231,7 @@ export const recipes: Recipe[] = [
       "Serve with dal and roti.",
     ],
     whyGood:
-      "Karela contains compounds that work like natural insulin, helping blood sugar management. It's very low in calories and has been used in Indian tradition for diabetes support.",
+      "Karela contains compounds that work like natural insulin, helping blood sugar management. Very low in calories and used in Indian tradition for diabetes support.",
   },
   {
     id: "sprouts-salad",
@@ -223,6 +239,8 @@ export const recipes: Recipe[] = [
     emoji: "🌱",
     mealType: "Snack",
     prepTime: "10 min",
+    calories: 120,
+    servingSize: "1 bowl",
     tags: ["protein-rich", "high-fiber", "heart-healthy", "diabetic-friendly"],
     ingredients: [
       "1 cup mixed sprouts (moong, chana)",
@@ -242,7 +260,7 @@ export const recipes: Recipe[] = [
       "Garnish with fresh coriander.",
     ],
     whyGood:
-      "Sprouts are protein and fiber powerhouses. They are low in calories, help control blood sugar, and keep you full between meals. A perfect healthy snack.",
+      "Sprouts are protein and fiber powerhouses. Low in calories, they help control blood sugar and keep you full between meals. A perfect healthy snack.",
   },
   {
     id: "curd-rice",
@@ -250,6 +268,8 @@ export const recipes: Recipe[] = [
     emoji: "🍚",
     mealType: "Lunch",
     prepTime: "15 min",
+    calories: 150,
+    servingSize: "1 katori",
     tags: ["heart-healthy", "probiotic"],
     ingredients: [
       "1 cup cooked rice (preferably brown rice)",
@@ -269,7 +289,7 @@ export const recipes: Recipe[] = [
       "Mix well. Add salt. Serve at room temperature.",
     ],
     whyGood:
-      "Curd is rich in probiotics that improve digestion and support immunity. Using brown rice adds fiber. This South Indian comfort food is easy to digest and gentle on the stomach.",
+      "Curd is rich in probiotics that improve digestion and support immunity. Using brown rice adds fiber. Easy to digest and gentle on the stomach.",
   },
   {
     id: "vegetable-poha",
@@ -277,30 +297,32 @@ export const recipes: Recipe[] = [
     emoji: "🍛",
     mealType: "Breakfast",
     prepTime: "15 min",
+    calories: 190,
+    servingSize: "1 bowl",
     tags: ["low-GI", "heart-healthy", "diabetic-friendly"],
     ingredients: [
       "1 cup thick poha (flattened rice)",
       "1 small onion, chopped",
-      "1 small potato, diced small (optional)",
       "½ cup peas",
       "1 green chilli",
       "1 tsp mustard seeds",
       "Few curry leaves",
       "½ tsp turmeric",
+      "Peanuts (handful)",
       "Lemon juice",
       "Fresh coriander",
       "1 tsp oil",
     ],
     steps: [
       "Wash poha gently and drain. Set aside.",
-      "Heat oil, add mustard seeds and curry leaves.",
-      "Add onion, chilli, peas (and potato if using). Cook 3-4 minutes.",
+      "Heat oil, add mustard seeds, curry leaves, and peanuts.",
+      "Add onion, chilli, and peas. Cook 3-4 minutes.",
       "Add turmeric and salt.",
       "Add washed poha, mix gently. Cook for 2 minutes.",
       "Squeeze lemon, garnish with coriander. Serve warm.",
     ],
     whyGood:
-      "Poha is light and easy to digest. Adding vegetables increases fiber and nutrients. A traditional Indian breakfast that is gentle on blood sugar when eaten in moderate portions.",
+      "Poha is light and easy to digest. Adding vegetables and peanuts increases fiber, protein, and nutrients. Gentle on blood sugar in moderate portions.",
   },
   {
     id: "besan-chilla",
@@ -308,6 +330,8 @@ export const recipes: Recipe[] = [
     emoji: "🥞",
     mealType: "Breakfast",
     prepTime: "15 min",
+    calories: 110,
+    servingSize: "1 piece",
     tags: ["protein-rich", "diabetic-friendly", "low-GI"],
     ingredients: [
       "1 cup besan (gram flour)",
@@ -328,7 +352,7 @@ export const recipes: Recipe[] = [
       "Serve hot with mint chutney or curd.",
     ],
     whyGood:
-      "Besan (gram flour) is high in protein and has a low glycemic index. It helps keep blood sugar stable and keeps you feeling full. A quick, nutritious breakfast option.",
+      "Besan (gram flour) is high in protein and has a low glycemic index. Keeps blood sugar stable and keeps you feeling full. A quick, nutritious breakfast option.",
   },
   {
     id: "palak-paneer",
@@ -336,6 +360,8 @@ export const recipes: Recipe[] = [
     emoji: "🥬",
     mealType: "Dinner",
     prepTime: "30 min",
+    calories: 200,
+    servingSize: "1 katori",
     tags: ["protein-rich", "heart-healthy", "high-fiber"],
     ingredients: [
       "200g paneer, cubed",
@@ -358,7 +384,7 @@ export const recipes: Recipe[] = [
       "Add paneer cubes. Simmer for 5 minutes. Serve with roti.",
     ],
     whyGood:
-      "Spinach provides iron, folate, and fiber while paneer delivers protein and calcium. This classic combination supports both heart health and blood sugar management.",
+      "Spinach provides iron, folate, and fiber while paneer delivers protein and calcium. Supports both heart health and blood sugar management.",
   },
   {
     id: "mixed-dal",
@@ -366,6 +392,8 @@ export const recipes: Recipe[] = [
     emoji: "🍲",
     mealType: "Dinner",
     prepTime: "35 min",
+    calories: 140,
+    servingSize: "1 katori",
     tags: ["protein-rich", "high-fiber", "heart-healthy", "diabetic-friendly"],
     ingredients: [
       "¼ cup toor dal",
@@ -390,6 +418,6 @@ export const recipes: Recipe[] = [
       "Simmer for 5 minutes. Garnish with coriander.",
     ],
     whyGood:
-      "Mixing dals gives you a complete amino acid profile — like getting different types of protein in one dish. High in fiber, this keeps blood sugar steady and your heart healthy.",
+      "Mixing dals gives you a complete amino acid profile — like getting different types of protein in one dish. High in fiber, keeps blood sugar steady and your heart healthy.",
   },
 ];

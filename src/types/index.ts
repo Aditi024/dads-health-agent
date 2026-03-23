@@ -24,6 +24,8 @@ export interface Recipe {
   emoji: string;
   mealType: "Breakfast" | "Lunch" | "Dinner" | "Snack";
   prepTime: string;
+  calories: number;
+  servingSize: string;
   tags: string[];
   ingredients: string[];
   steps: string[];
@@ -64,6 +66,8 @@ export interface HealthNugget {
 export interface UserProfile {
   weightKg: number | null;
   heightCm: number | null;
+  age: number | null;
+  onboarded: boolean;
 }
 
 export interface BMIResult {
@@ -72,11 +76,30 @@ export interface BMIResult {
   color: string;
 }
 
+export interface MealItem {
+  name: string;
+  portion: string;
+  calories: number;
+  recipeId?: string;
+}
+
+export interface CompleteMeal {
+  id: string;
+  label: string;
+  mealTime: "Early Morning" | "Breakfast" | "Mid-Morning" | "Lunch" | "Evening Snack" | "Dinner";
+  items: MealItem[];
+  totalCalories: number;
+}
+
 export interface DayMealPlan {
   day: string;
-  breakfast: string; // recipe ID
-  lunch: string;
-  dinner: string;
+  earlyMorning?: CompleteMeal;
+  breakfast: CompleteMeal;
+  midMorning?: CompleteMeal;
+  lunch: CompleteMeal;
+  eveningSnack?: CompleteMeal;
+  dinner: CompleteMeal;
+  totalDayCalories: number;
 }
 
 export interface WeeklyMealPlan {
@@ -84,6 +107,7 @@ export interface WeeklyMealPlan {
   bmiCategory: "Underweight" | "Normal" | "Overweight" | "Obese";
   label: string;
   description: string;
+  dailyCalorieTarget: string;
   days: DayMealPlan[];
 }
 

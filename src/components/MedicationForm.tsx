@@ -1,14 +1,14 @@
 "use client";
 import { useState, useEffect } from "react";
 import { Medication } from "@/types";
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import { faSun, faMoon } from "@fortawesome/free-solid-svg-icons";
 
-interface MedicationFormProps {
+export default function MedicationForm({ medication, onSave, onCancel }: {
   medication?: Medication | null;
   onSave: (med: Medication) => void;
   onCancel: () => void;
-}
-
-export default function MedicationForm({ medication, onSave, onCancel }: MedicationFormProps) {
+}) {
   const [name, setName] = useState("");
   const [dosage, setDosage] = useState("");
   const [timing, setTiming] = useState<"Morning" | "Afternoon" | "Night">("Morning");
@@ -35,6 +35,12 @@ export default function MedicationForm({ medication, onSave, onCancel }: Medicat
       notes: notes.trim(),
     });
   };
+
+  const timingOptions = [
+    { value: "Morning" as const, label: "Morning", icon: faSun, iconClass: "text-amber-500" },
+    { value: "Afternoon" as const, label: "Afternoon", icon: faSun, iconClass: "text-orange-500" },
+    { value: "Night" as const, label: "Night", icon: faMoon, iconClass: "text-indigo-500" },
+  ];
 
   return (
     <div className="fixed inset-0 z-50 bg-black/50 flex items-end justify-center">
@@ -76,19 +82,19 @@ export default function MedicationForm({ medication, onSave, onCancel }: Medicat
               Timing
             </label>
             <div className="grid grid-cols-3 gap-2">
-              {(["Morning", "Afternoon", "Night"] as const).map((t) => (
+              {timingOptions.map((t) => (
                 <button
-                  key={t}
+                  key={t.value}
                   type="button"
-                  onClick={() => setTiming(t)}
-                  className={`p-3 rounded-xl font-bold text-sm transition-colors ${
-                    timing === t
+                  onClick={() => setTiming(t.value)}
+                  className={`p-3 rounded-xl font-bold text-sm transition-colors flex items-center justify-center gap-1.5 ${
+                    timing === t.value
                       ? "bg-primary text-white"
                       : "bg-bg border-2 border-border text-text"
                   }`}
                 >
-                  {t === "Morning" ? "🌅 " : t === "Afternoon" ? "☀️ " : "🌙 "}
-                  {t}
+                  <FontAwesomeIcon icon={t.icon} className={`w-4 h-4 ${timing === t.value ? "text-white" : t.iconClass}`} />
+                  {t.label}
                 </button>
               ))}
             </div>

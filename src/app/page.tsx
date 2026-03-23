@@ -10,14 +10,17 @@ import HealthNugget from "@/components/HealthNugget";
 import MedicineStatus from "@/components/MedicineStatus";
 import TodaysPlate from "@/components/TodaysPlate";
 import Disclaimer from "@/components/Disclaimer";
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import { faClipboardList, faPersonWalking, faSeedling, faDroplet, faPersonPraying, faPills } from "@fortawesome/free-solid-svg-icons";
 import { DailyGoals } from "@/types";
+import { IconDefinition } from "@fortawesome/fontawesome-svg-core";
 
-const goalConfig: { key: keyof DailyGoals; label: string; emoji: string }[] = [
-  { key: "walk", label: "Walk 20 minutes", emoji: "🚶" },
-  { key: "ateWell", label: "Ate healthy today", emoji: "🥗" },
-  { key: "water", label: "Drank 8 glasses water", emoji: "💧" },
-  { key: "stretch", label: "Did stretching", emoji: "🧘" },
-  { key: "medicines", label: "Took all medicines", emoji: "💊" },
+const goalConfig: { key: keyof DailyGoals; label: string; icon: IconDefinition }[] = [
+  { key: "walk", label: "Walk 20 minutes", icon: faPersonWalking },
+  { key: "ateWell", label: "Ate healthy today", icon: faSeedling },
+  { key: "water", label: "Drank 8 glasses water", icon: faDroplet },
+  { key: "stretch", label: "Did stretching", icon: faPersonPraying },
+  { key: "medicines", label: "Took all medicines", icon: faPills },
 ];
 
 export default function HomePage() {
@@ -50,7 +53,10 @@ export default function HomePage() {
 
       <div className="mb-5">
         <div className="flex items-center justify-between mb-3">
-          <h2 className="font-extrabold text-lg">📋 Today&apos;s Goals</h2>
+          <h2 className="font-extrabold text-lg flex items-center gap-2">
+            <FontAwesomeIcon icon={faClipboardList} className="w-5 h-5 text-primary" />
+            Today&apos;s Goals
+          </h2>
           <span className="text-sm font-bold text-primary">
             {completedCount}/{totalCount}
           </span>
@@ -61,7 +67,7 @@ export default function HomePage() {
               key={g.key}
               goalKey={g.key}
               label={g.label}
-              emoji={g.emoji}
+              icon={g.icon}
               done={goals[g.key]}
               onToggle={toggleGoal}
             />

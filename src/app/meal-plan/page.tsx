@@ -1,20 +1,56 @@
 "use client";
+import { useEffect } from "react";
 import Link from "next/link";
 import { useProfile } from "@/hooks/useProfile";
 import { useMealPlan } from "@/hooks/useMealPlan";
-import { recipes } from "@/data/recipes";
+import { CompleteMeal } from "@/types";
 import PageHeader from "@/components/PageHeader";
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import { faCalendarWeek, faLocationDot } from "@fortawesome/free-solid-svg-icons";
+import { Events } from "@/lib/track";
 
 const DAYS_OF_WEEK = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
 
-function getRecipeTitle(id: string) {
-  const recipe = recipes.find((r) => r.id === id);
-  return recipe ? { title: recipe.title, emoji: recipe.emoji } : { title: id, emoji: "🍽️" };
+function MealBlock({ meal }: { meal: CompleteMeal }) {
+  return (
+    <div className="bg-bg rounded-xl p-3">
+      <div className="flex items-center justify-between mb-1">
+        <span className="text-xs font-bold text-text-secondary uppercase tracking-wide">
+          {meal.mealTime}
+        </span>
+        <span className="text-xs font-bold text-primary">
+          {meal.totalCalories} kcal
+        </span>
+      </div>
+      <div className="space-y-0.5">
+        {meal.items.map((item, i) => (
+          <div key={i} className="flex items-center justify-between">
+            <span className="font-semibold text-sm text-text">
+              {item.recipeId ? (
+                <Link href={`/recipes/${item.recipeId}`} className="text-primary hover:underline">
+                  {item.name}
+                </Link>
+              ) : (
+                item.name
+              )}
+            </span>
+            <span className="text-xs font-semibold text-text-secondary ml-2 shrink-0">
+              {item.portion} · {item.calories}
+            </span>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
 }
 
 export default function MealPlanPage() {
   const { bmi, loaded } = useProfile();
-  const { plan, todaysMeals } = useMealPlan(bmi);
+  const { plan } = useMealPlan(bmi);
+
+  useEffect(() => {
+    Events.mealPlanViewed();
+  }, []);
 
   const todayName = DAYS_OF_WEEK[new Date().getDay()];
 
@@ -30,7 +66,7 @@ export default function MealPlanPage() {
     <div>
       <PageHeader
         title="Weekly Meal Plan"
-        emoji="🍽️"
+        faIcon={faCalendarWeek}
         subtitle={plan.label}
       />
 
@@ -38,24 +74,30 @@ export default function MealPlanPage() {
         <p className="font-semibold text-sm text-primary leading-relaxed">
           {plan.description}
         </p>
+        <p className="font-bold text-sm text-primary mt-1">
+          Target: {plan.dailyCalorieTarget}
+        </p>
         {!bmi && (
           <Link
             href="/profile"
             className="inline-block mt-2 font-bold text-sm text-primary underline"
           >
-            Set up your profile for a personalized plan →
+            Complete your profile for a personalized plan →
           </Link>
         )}
       </div>
 
-      <div className="space-y-4">
+      <div className="space-y-5">
         {plan.days.map((day) => {
           const isToday = day.day === todayName;
           const meals = [
-            { label: "Breakfast", id: day.breakfast },
-            { label: "Lunch", id: day.lunch },
-            { label: "Dinner", id: day.dinner },
-          ];
+            day.earlyMorning,
+            day.breakfast,
+            day.midMorning,
+            day.lunch,
+            day.eveningSnack,
+            day.dinner,
+          ].filter(Boolean) as CompleteMeal[];
 
           return (
             <div
@@ -66,35 +108,24 @@ export default function MealPlanPage() {
                   : "bg-card border-border"
               }`}
             >
-              <h3 className="font-extrabold text-base mb-2">
-                {isToday && "📍 "}
-                {day.day}
-                {isToday && (
-                  <span className="text-sm font-bold text-primary ml-2">
-                    (Today)
-                  </span>
-                )}
-              </h3>
+              <div className="flex items-center justify-between mb-3">
+                <h3 className="font-extrabold text-base flex items-center gap-1.5">
+                  {isToday && <FontAwesomeIcon icon={faLocationDot} className="w-4 h-4 text-primary" />}
+                  {day.day}
+                  {isToday && (
+                    <span className="text-sm font-bold text-primary ml-1">
+                      (Today)
+                    </span>
+                  )}
+                </h3>
+                <span className="text-sm font-bold text-text-secondary">
+                  {day.totalDayCalories} kcal
+                </span>
+              </div>
               <div className="space-y-2">
-                {meals.map((meal) => {
-                  const { title, emoji } = getRecipeTitle(meal.id);
-                  return (
-                    <Link
-                      key={meal.label}
-                      href={`/recipes/${meal.id}`}
-                      className="flex items-center gap-2 p-2 rounded-xl hover:bg-primary/5 transition-colors"
-                    >
-                      <span className="text-lg">{emoji}</span>
-                      <span className="text-xs font-bold text-text-secondary uppercase w-16">
-                        {meal.label}
-                      </span>
-                      <span className="font-bold text-sm text-text flex-1">
-                        {title}
-                      </span>
-                      <span className="text-text-secondary text-sm">›</span>
-                    </Link>
-                  );
-                })}
+                {meals.map((meal) => (
+                  <MealBlock key={meal.id} meal={meal} />
+                ))}
               </div>
             </div>
           );

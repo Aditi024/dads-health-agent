@@ -1,6 +1,7 @@
 import { recipes } from "@/data/recipes";
 import PageHeader from "@/components/PageHeader";
 import RecipeCard from "@/components/RecipeCard";
+import { faUtensils } from "@fortawesome/free-solid-svg-icons";
 
 export default function RecipesPage() {
   const breakfast = recipes.filter((r) => r.mealType === "Breakfast");
@@ -9,17 +10,17 @@ export default function RecipesPage() {
   const snack = recipes.filter((r) => r.mealType === "Snack");
 
   const groups = [
-    { label: "🌅 Breakfast", items: breakfast },
-    { label: "☀️ Lunch", items: lunch },
-    { label: "🌙 Dinner", items: dinner },
-    { label: "🍎 Snack", items: snack },
+    { label: "Breakfast", items: breakfast },
+    { label: "Lunch", items: lunch },
+    { label: "Dinner", items: dinner },
+    { label: "Snack", items: snack },
   ];
 
   return (
     <div>
       <PageHeader
         title="Healthy Recipes"
-        emoji="🍽️"
+        faIcon={faUtensils}
         subtitle="Indian vegetarian recipes for your health"
       />
 
